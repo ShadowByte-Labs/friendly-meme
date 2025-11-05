@@ -1,0 +1,34 @@
+-- This file contains all the DAX (Data Analysis Expressions) measures
+-- created in Power BI for the SuperStore project report.
+
+-- ---
+-- 4.3.1. Core KPI Measures
+-- ---
+
+-- Calculates the sum of all sales
+Total Sales = SUM(SuperStore[Sales])
+
+-- Calculates the sum of all profit
+Total Profit = SUM(SuperStore[Profit])
+
+-- Calculates the unique number of orders
+Total Orders = DISTINCTCOUNT(SuperStore[Order_ID])
+
+
+-- ---
+-- 4.3.2. Calculated Measures
+-- ---
+
+-- Calculates the profit margin (Profit / Sales)
+-- The DIVIDE function is used to safely handle potential divide-by-zero errors.
+Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
+
+-- Calculates the average number of days between the order date and the ship date.
+Average Ship Days =
+AVERAGE(
+    DATEDIFF(
+        SuperStore[Order_Date],
+        SuperStore[Ship_Date],
+        DAY
+    )
+)
